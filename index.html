@@ -49,7 +49,7 @@
             </div>
         </div>
         
-        <!-- Peringatan Batas Waktu Target (DIPERBARUI KE 14 DESEMBER 2026) -->
+        <!-- Peringatan Batas Waktu Target (14 DESEMBER 2026) -->
         <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center gap-4 shadow-sm w-full lg:w-auto justify-between lg:justify-start">
             <div class="bg-red-100 text-red-600 p-3 rounded-lg text-2xl">
                 <i class="fa-solid fa-hourglass-half"></i>
@@ -263,7 +263,7 @@
             logoFallback.classList.remove('hidden');
         };
 
-        // BATAS WAKTU TARGET DIPERBARUI KE 14 DESEMBER 2026
+        // BATAS WAKTU TARGET 14 DESEMBER 2026
         const targetDateStr = "2026-12-14T23:59:59";
         
         // URL CSV TERBARU DARI PUBLISH TO WEB
@@ -474,14 +474,17 @@
                 return;
             }
 
+            // Rincian waktu untuk tampilan countdown
             const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
 
             document.getElementById('countdown').innerText = `${days} Hari ${hours} Jam ${minutes} Mnt tersisa`;
 
+            // Hari kerja efektif penuh (memasukkan hari berjalan sebagai 1 hari penuh)
+            const effectiveDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
             const remainingOrders = total - done;
-            const dailyRateNeeded = days > 0 ? (remainingOrders / days).toFixed(2) : remainingOrders;
+            const dailyRateNeeded = effectiveDays > 0 ? (remainingOrders / effectiveDays).toFixed(2) : remainingOrders;
             document.getElementById('daily-rate-needed').innerText = `${dailyRateNeeded} Order / Hari`;
         }
 
@@ -573,3 +576,4 @@
     </script>
 </body>
 </html>
+```[cite: 2]
